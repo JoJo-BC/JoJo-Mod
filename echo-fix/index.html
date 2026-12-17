@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Echo Mod R135 Compatibility Fix — JoJo-BC</title>
+	<style>
+		:root {
+			--bg: #0b0d14;
+			--card: #131722;
+			--card-sub: #191e2e;
+			--border: #262c42;
+			--accent: #d943d4;
+			--accent-hover: #f05ceb;
+			--text: #e6e9f4;
+			--muted: #8e98b5;
+			--code-bg: #07080d;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 32px 16px;
+			font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+			background: var(--bg);
+			color: var(--text);
+			line-height: 1.55;
+		}
+		.container {
+			max-width: 840px;
+			margin: 0 auto;
+		}
+		.header {
+			margin-bottom: 24px;
+		}
+		.header h1 {
+			margin: 0 0 8px 0;
+			font-size: 1.9rem;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		.badge {
+			font-size: 0.8rem;
+			padding: 3px 10px;
+			border-radius: 999px;
+			background: rgba(217, 67, 212, 0.2);
+			color: #f78ef3;
+			border: 1px solid rgba(217, 67, 212, 0.4);
+			font-weight: 600;
+		}
+		.header p {
+			margin: 0 0 16px 0;
+			font-size: 1.02rem;
+			color: var(--muted);
+		}
+		.nav-pills {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		.pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 7px 14px;
+			border-radius: 8px;
+			background: var(--card);
+			border: 1px solid var(--border);
+			color: #fff;
+			text-decoration: none;
+			font-size: 0.88rem;
+			font-weight: 500;
+			transition: all 0.15s ease;
+		}
+		.pill:hover {
+			border-color: var(--accent);
+			background: #1e2436;
+		}
+		.card {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			padding: 24px;
+			margin-bottom: 20px;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+		}
+		h2 {
+			margin: 0 0 14px 0;
+			font-size: 1.25rem;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+		p {
+			margin: 0 0 12px 0;
+			color: var(--muted);
+		}
+		ul, ol {
+			margin: 0 0 12px 0;
+			padding-left: 20px;
+			color: var(--muted);
+		}
+		li {
+			margin-bottom: 8px;
+		}
+		li strong {
+			color: #fff;
+		}
+		.activation-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 14px;
+			margin-top: 14px;
+		}
+		.activation-option {
+			background: var(--card-sub);
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 16px;
+		}
+		.activation-title {
+			font-weight: 700;
+			color: #fff;
+			font-size: 0.98rem;
+			margin-bottom: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+		.activation-tag {
+			font-size: 0.72rem;
+			padding: 2px 8px;
+			border-radius: 4px;
+			background: rgba(217, 67, 212, 0.15);
+			color: #f78ef3;
+			font-weight: 600;
+		}
+		.btn-row {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			align-items: center;
+			margin-top: 10px;
+		}
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 10px 16px;
+			border-radius: 8px;
+			font-weight: 600;
+			font-size: 0.92rem;
+			text-decoration: none;
+			cursor: pointer;
+			border: 1px solid var(--border);
+			background: #1d2233;
+			color: #fff;
+			transition: all 0.15s ease;
+		}
+		.btn:hover {
+			background: #282f47;
+			border-color: var(--accent);
+		}
+		.btn-primary {
+			background: var(--accent);
+			border-color: var(--accent);
+			color: #fff;
+		}
+		.btn-primary:hover {
+			background: var(--accent-hover);
+			border-color: var(--accent-hover);
+		}
+		code {
+			background: var(--code-bg);
+			padding: 2px 6px;
+			border-radius: 4px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.86em;
+			color: #f78ef3;
+		}
+		pre {
+			background: var(--code-bg);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			padding: 12px 14px;
+			overflow-x: auto;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.82rem;
+			color: #a9b7d8;
+			margin: 8px 0 0 0;
+			user-select: all;
+		}
+		.script-preview {
+			max-height: 260px;
+			overflow-y: auto;
+			user-select: text;
+			white-space: pre;
+		}
+		.note-box {
+			background: rgba(217, 67, 212, 0.08);
+			border: 1px solid rgba(217, 67, 212, 0.3);
+			border-radius: 10px;
+			padding: 14px 16px;
+			color: var(--text);
+			font-size: 0.92rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header class="header">
+			<h1>Echo Mod R135 Compatibility Fix <span class="badge">v1.0.6 — BC R135+</span></h1>
+			<p>Temporary compatibility userscript for <strong>Echo Clothing Expansion (服装拓展)</strong> and <strong>Echo Action Expansion (动作拓展)</strong> on <strong>Bondage Club R135+</strong>.</p>
+			<div class="nav-pills">
+				<a class="pill" href="../index.html">← Back to JoJo-Mod</a>
+				<a class="pill" href="#install">⚡ Quick Install</a>
+				<a class="pill" href="#manual">📋 Manual Install</a>
+				<a class="pill" href="#fixes">🛠️ What It Fixes</a>
+			</div>
+		</header>
+
+		<section class="card" id="install">
+			<h2>⚡ Quick Install (1-Click)</h2>
+			<p>Requires <strong>Violentmonkey</strong> or <strong>Tampermonkey</strong> (this fix must run at <code>@run-at document-start</code> before Echo loads).</p>
+
+			<div class="activation-grid">
+				<div class="activation-option">
+					<div class="activation-title">
+						<span>Option 1: 1-Click Userscript Install</span>
+						<span class="activation-tag">Recommended</span>
+					</div>
+					<ol>
+						<li>Install <strong>Violentmonkey</strong> or <strong>Tampermonkey</strong> in your browser.</li>
+						<li>Click the purple button below to open the userscript link.</li>
+						<li>Click <strong>Confirm installation</strong> / <strong>Install</strong> when prompted.</li>
+						<li>Reload <strong>Bondage Club R135</strong>.</li>
+					</ol>
+					<div class="btn-row">
+						<a class="btn btn-primary" href="https://jojo-bc.github.io/JoJo-Mod/echo-fix/echo-r135-fix.user.js">
+							⚡ Install Echo R135 Fix (1-Click)
+						</a>
+						<button class="btn" onclick="copyText('https://jojo-bc.github.io/JoJo-Mod/echo-fix/echo-r135-fix.user.js', this, '📋 Copy Script URL')">
+							📋 Copy Script URL
+						</button>
+					</div>
+					<pre>https://jojo-bc.github.io/JoJo-Mod/echo-fix/echo-r135-fix.user.js</pre>
+				</div>
+
+				<div class="activation-option" id="manual">
+					<div class="activation-title">
+						<span>Option 2: Manual Install (Copy &amp; Paste)</span>
+						<span class="activation-tag">Fallback</span>
+					</div>
+					<ol>
+						<li>Open your userscript manager (<strong>Violentmonkey</strong> or <strong>Tampermonkey</strong>) and click <strong>Create a new script</strong> (<code>+</code>).</li>
+						<li>Click <strong>Copy Full Script</strong> below and paste it into the editor (replacing any template text).</li>
+						<li>Save (<code>Ctrl+S</code>) and reload <strong>Bondage Club R135</strong>.</li>
+					</ol>
+					<div class="btn-row">
+						<button class="btn btn-primary" id="copy-script-btn" onclick="copyFullScript(this)">
+							📋 Copy Full Script
+						</button>
+						<a class="btn" href="echo-r135-fix.user.js" download>
+							💾 Download .user.js
+						</a>
+					</div>
+					<pre class="script-preview" id="script-source">Loading script source...</pre>
+				</div>
+			</div>
+		</section>
+
+		<section class="card" id="fixes">
+			<h2>🛠️ What It Fixes</h2>
+			<ul>
+				<li><strong>Character Offset Bug (shifted ~250px to the right):</strong> In BC R135, <code>DrawCharacter</code> renamed <code>DrawCanvas</code> to <code>destCanvas</code> and <code>IsHeightResizeAllowed</code> to <code>respectHeightRatio</code>. This prevented Echo's <code>DrawImageEx</code> compensation patch from applying, leaving characters shifted to the right across Login, ChatRoom, Dialog, and Map views.</li>
+				<li><strong>Image &amp; Draw Safety:</strong> Guards <code>GLDrawLoadImage</code> and <code>DrawGetImage</code> against <code>undefined</code>/<code>null</code> URLs and missing asset error cascades.</li>
+				<li><strong>Safe Patch Fallback:</strong> Prevents incompatible <code>ModSDK</code> patches from breaking mod initialization.</li>
+			</ul>
+		</section>
+
+		<section class="card">
+			<h2>📝 Notes</h2>
+			<div class="note-box">
+				<ul style="margin-bottom:0;">
+					<li>Keep <strong>Echo (服装拓展 / 动作拓展)</strong> enabled in FUSAM — this script patches it automatically at load time.</li>
+					<li>Once Echo releases an official R135 update, you can safely disable or remove this temporary fix.</li>
+				</ul>
+			</div>
+		</section>
+	</div>
+
+	<script>
+		let cachedSource = "";
+
+		fetch("echo-r135-fix.user.js")
+			.then((r) => r.text())
+			.then((txt) => {
+				cachedSource = txt;
+				document.getElementById("script-source").textContent = txt;
+			})
+			.catch(() => {
+				document.getElementById("script-source").textContent = "Could not load echo-r135-fix.user.js preview. Use the Download or 1-Click Install link above.";
+			});
+
+		function copyText(text, btn, defaultLabel) {
+			navigator.clipboard.writeText(text).then(() => {
+				btn.textContent = "✅ Copied!";
+				setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+			});
+		}
+
+		function copyFullScript(btn) {
+			if (!cachedSource) return;
+			copyText(cachedSource, btn, "📋 Copy Full Script");
+		}
+	</script>
+</body>
+</html>
