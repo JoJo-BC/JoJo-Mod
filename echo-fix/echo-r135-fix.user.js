@@ -1,12 +1,15 @@
 // ==UserScript==
 // @name         Echo Mod R135 Compatibility Fix [服装拓展 / 动作拓展]
 // @namespace    https://www.bondage-asia.com/
-// @version      1.0.6
+// @version      1.0.7
 // @description  Fix immediato a 0ms per Echo [服装拓展 / 动作拓展] su Bondage Club R135+ (wrapper su bcModSdk frozen + adattamento DrawCanvas -> destCanvas in DrawCharacter).
-// @match        https://www.bondage-asia.com/club/*
-// @match        https://www.bondageprojects.elementfx.com/*
+// @match        https://*.bondage-asia.com/club/*
+// @match        https://*.bondageprojects.elementfx.com/*
 // @match        https://bondageprojects.elementfx.com/*
+// @match        https://*.bondage-europe.com/*
 // @match        https://bondage-europe.com/*
+// @match        https://*.bondageeurope.com/*
+// @match        https://*.bondageprojects.com/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
